@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+{% block title %}Sign in · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <div class="auth-visual auth-visual-login"><div class="auth-visual-glow"></div><div class="auth-visual-copy"><p class="section-kicker">YOUR PRIVATE FORENSIC WORKSPACE</p><h1>Keep your<br><span>evidence clear.</span></h1><p>Review saved uploads, analysis status, and reports from one account-scoped workspace.</p><div class="auth-visual-mark">01 <span></span> IMAGE INTEGRITY</div></div></div>
+    <div class="auth-form-side"><div class="auth-form-wrap">
+        <a class="auth-brand" href="{% url 'home' %}"><img src="{% load static %}{% static 'images/neon-forensic-shield-logo.png' %}" alt="DOCTORED IMAGE forensic shield logo"><span><strong>DOCTORED IMAGE</strong><small>AI-POWERED IMAGE FORENSICS</small></span></a>
+        <div class="auth-heading"><p class="section-kicker">WELCOME BACK</p><h2>Sign in to your account</h2><p>Enter the email address and password associated with your account.</p></div>
+        <form method="post" class="auth-form" novalidate>
+            {% csrf_token %}{% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+            {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="field-group"><label for="id_username">Email address</label>{{ form.username }}{% for error in form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="field-group"><div class="field-label-row"><label for="id_password">Password</label><a href="{% url 'password_reset' %}">Forgot password?</a></div><div class="password-wrap">{{ form.password }}<button class="password-toggle" type="button" aria-label="Show password" data-password-toggle>Show</button></div>{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <label class="check-row"><input type="checkbox" name="remember_me" value="1"><span>Remember me on this device</span></label>
+            <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="auth-divider"><span>SECURE SIGN IN</span></div>
+        {% if google_login_enabled %}
+        <form method="post" action="{% provider_login_url 'google' process='login' %}">{% csrf_token %}<button class="button button-google button-full" type="submit"><span class="google-g">G</span> Continue with Google</button></form>
+        {% else %}
+        <button class="button button-google button-full" type="button" disabled aria-describedby="google-login-note"><span class="google-g">G</span> Continue with Google</button>
+        <p class="integration-note" id="google-login-note">Google sign-in needs OAuth credentials in the local environment.</p>
+        {% endif %}
+        <p class="auth-switch">New to DOCTORED IMAGE? <a href="{% url 'register' %}">Create an account</a></p>
+        <p class="auth-footnote"><span class="status-dot"></span> {% if forgery_checkpoint_configured %}A trained model checkpoint is configured{% else %}AI model status: unavailable in this build{% endif %}</p>
+    </div></div>
+</section>
+{% endblock %}

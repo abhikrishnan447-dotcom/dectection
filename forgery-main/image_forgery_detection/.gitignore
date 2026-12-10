@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.venv-ml/
+.venv-casia/
+.torch-cache/
+db.sqlite3
+private_uploads/
+staticfiles/
+training_data/
+trained_models/
+*.pt
+*.log
+.env
+.env.*
+!.env.example

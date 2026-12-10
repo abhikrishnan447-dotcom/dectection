@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0e2">
+    <meta name="description" content="DOCTORED IMAGE helps you review image authenticity with an AI-based forgery detection workflow.">
+    <title>{% block title %}DOCTORED IMAGE · Image forensics{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/neon-forensic-shield-logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="is-loading{% if dashboard_layout %} has-app-shell{% endif %}">
+    <div class="page-loader" role="status" aria-live="polite">
+        <span class="loader-orbit loader-orbit-one"></span>
+        <span class="loader-orbit loader-orbit-two"></span>
+        <img src="{% static 'images/neon-forensic-shield-logo.png' %}" alt="" class="loader-logo">
+        <p>Preparing your workspace...</p>
+    </div>
+
+    {% if dashboard_layout %}
+        {% include 'partials/app_header.html' %}
+    {% else %}
+        {% include 'partials/public_nav.html' %}
+    {% endif %}
+
+    {% if messages %}
+        <div class="toast-stack" aria-live="polite">
+            {% for message in messages %}
+                <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if dashboard_layout %}<div class="app-shell">{% include 'partials/sidebar.html' %}<main class="app-main">{% else %}<main class="page-main">{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    {% if dashboard_layout %}</div>{% else %}{% include 'partials/footer.html' %}{% endif %}
+
+    <script src="{% static 'js/site.js' %}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

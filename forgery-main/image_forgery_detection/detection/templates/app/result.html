@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Analysis result · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<div class="dashboard-page result-page">
+    <div class="page-title-row">
+        <div><p class="section-kicker">ANALYSIS RECORD DI-{{ analysis.pk|stringformat:"06d" }}</p><h1>Image analysis result</h1><p>Review the uploaded image and the outputs available for this record.</p></div>
+        <a class="button button-outline" href="{% url 'history' %}">← Back to history</a>
+    </div>
+
+    <div class="result-banner">
+        <span class="result-banner-icon">{% if analysis.status == 'original' %}✓{% elif analysis.status == 'forged' %}!{% else %}?{% endif %}</span>
+        <div>
+            <strong>
+                {% if not analysis.model_available %}Inconclusive · model unavailable
+                {% elif analysis.status == 'inconclusive' %}Inconclusive · confidence below threshold
+                {% elif analysis.status == 'forged' %}Forged image predicted
+                {% elif binary_classifier %}Genuine image predicted
+                {% else %}Original image predicted{% endif %}
+            </strong>
+            <p>
+                {% if not analysis.model_available %}The image was validated and saved, but no trained model checkpoint is configured. No authenticity prediction was generated.
+                {% elif analysis.status == 'inconclusive' %}The trained model's highest class score did not meet its validation-selected threshold, so this record has no definitive classification.
+                {% elif binary_classifier %}This is a binary Genuine/Forged prediction. The raw model score is not calibrated and is not a guarantee that the prediction is correct.
+                {% else %}This is the configured model's prediction. Its confidence score is not a guarantee that the prediction is correct.{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="result-layout">
+        <section class="content-panel result-image-panel">
+            <div class="panel-heading"><div><p class="section-kicker">UPLOADED IMAGE</p><h2>{{ analysis.original_filename }}</h2></div><span class="result-pill result-{{ analysis.status }}">{% if binary_classifier and analysis.status == 'original' %}Genuine{% else %}{{ analysis.get_status_display }}{% endif %}</span></div>
+            <div class="result-image-wrap"><img src="{% url 'analysis_image' analysis.pk %}" alt="Uploaded image {{ analysis.original_filename }}"></div>
+            <div class="result-image-meta"><span>{{ analysis.file_size|filesizeformat }}</span><span>Uploaded {{ analysis.created_at|date:"d M Y · H:i" }}</span></div>
+            {% if analysis.heatmap %}
+            <div class="capability-divider"></div>
+            <div class="panel-heading"><div><p class="section-kicker">LOCALIZATION OUTPUT</p><h2>Model-highlighted region</h2></div></div>
+            <div class="result-image-wrap"><img src="{% url 'analysis_heatmap' analysis.pk %}" alt="Model-generated tampering localization overlay for {{ analysis.original_filename }}"></div>
+            <p class="integration-note">{% if joint_localizer %}Colored areas are pixels above the model's default 0.5 mask threshold. Treat this research output as a review aid, not proof of manipulation.{% else %}Colored areas are pixels above the model's validation-selected mask threshold. Treat this as a model output for review, not proof of manipulation.{% endif %}</p>
+            {% endif %}
+        </section>
+
+        <aside class="result-details">
+            <section class="content-panel result-summary">
+                <p class="section-kicker">CLASSIFICATION</p>
+                <div class="classification-status"><span>{% if analysis.status == 'original' %}✓{% elif analysis.status == 'forged' %}!{% else %}?{% endif %}</span><div><strong>{% if binary_classifier and analysis.status == 'original' %}Genuine{% else %}{{ analysis.get_status_display }}{% endif %}</strong><small>{% if analysis.model_available %}Model prediction{% else %}Prediction unavailable{% endif %}</small></div></div>
+                <p class="confidence-empty">Model confidence <strong>{% if analysis.confidence_score != None %}{{ analysis.confidence_score|floatformat:1 }}%{% else %}Not available{% endif %}</strong></p>
+                {% if analysis.confidence_score != None %}<p class="integration-note">{% if binary_classifier %}Raw softmax class score; not calibrated and not a probability of truth.{% else %}Temperature-calibrated class score; this is not a probability of truth.{% endif %}</p>{% endif %}
+                <div class="capability-divider"></div>
+                <div class="capability-row"><span class="capability-icon">⌗</span><div><small>FORGERY TYPE</small><strong>{% if analysis.forgery_type %}{{ analysis.get_forgery_type_display }}{% elif analysis.status == 'original' %}Not applicable{% elif binary_classifier %}Not predicted by binary model{% else %}Not available{% endif %}</strong><p>{% if analysis.forgery_type %}Predicted by the trained classification head.{% elif binary_classifier %}This model classifies only Genuine or Forged; it does not identify copy-move versus splicing.{% else %}Shown only when a forgery class meets its validation threshold.{% endif %}</p></div></div>
+                <div class="capability-row"><span class="capability-icon">⌖</span><div><small>LOCALIZATION</small><strong>{% if analysis.heatmap %}Available{% elif joint_localizer %}No pixels passed threshold{% elif binary_classifier %}Not trained{% else %}Not available{% endif %}</strong><p>{% if analysis.heatmap %}Model-generated mask overlay is shown with the uploaded image.{% elif joint_localizer %}The optional CASIA + CoMoFoD model has a localization head, but its output did not pass the default 0.5 threshold for this image.{% elif binary_classifier %}CASIA 1.0 Gt masks were unavailable, so this model does not produce highlighted regions or heatmaps.{% else %}No thresholded localization output was produced for this record.{% endif %}</p></div></div>
+            </section>
+            <section class="content-panel result-record">
+                <p class="section-kicker">RECORD DETAILS</p>
+                <dl>
+                    <div><dt>Analysis date</dt><dd>{{ analysis.created_at|date:"d M Y · H:i" }}</dd></div>
+                    <div><dt>Model status</dt><dd><span class="status-dot"></span> {% if analysis.model_available %}Connected{% if analysis.model_version %} · {{ analysis.model_version }}{% endif %}{% else %}Not configured{% endif %}</dd></div>
+                    <div><dt>Image type</dt><dd>{{ image_format }} file</dd></div>
+                </dl>
+                <a class="button button-primary button-full" href="{% url 'download_report' analysis.pk %}">Download PDF report <span>↓</span></a>
+                <a class="result-secondary-link" href="{% url 'analyze' %}">Analyze another image <span>→</span></a>
+            </section>
+        </aside>
+    </div>
+</div>
+{% endblock %}

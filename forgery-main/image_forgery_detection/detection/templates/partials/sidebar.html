@@ -1,0 +1,17 @@
+<div class="sidebar-scrim" data-sidebar-close></div>
+<aside class="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-section-label">WORKSPACE</div>
+    <nav class="sidebar-nav">
+        <a class="sidebar-link{% if active_page == 'overview' %} is-active{% endif %}" href="{% url 'dashboard' %}"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="sidebar-link{% if active_page == 'analyze' %} is-active{% endif %}" href="{% url 'analyze' %}"><span class="nav-icon">＋</span>Analyze image</a>
+        <a class="sidebar-link{% if active_page == 'history' %} is-active{% endif %}" href="{% url 'history' %}"><span class="nav-icon">◷</span>Analysis history</a>
+        <a class="sidebar-link{% if active_page == 'reports' %} is-active{% endif %}" href="{% url 'reports' %}"><span class="nav-icon">▤</span>Reports</a>
+    </nav>
+    <div class="sidebar-section-label sidebar-secondary-label">ACCOUNT</div>
+    <nav class="sidebar-nav">
+        <a class="sidebar-link{% if active_page == 'profile' %} is-active{% endif %}" href="{% url 'profile' %}"><span class="nav-icon">◎</span>Profile</a>
+        <form method="post" action="{% url 'logout' %}" class="sidebar-logout">{% csrf_token %}<button class="sidebar-link" type="submit"><span class="nav-icon">↗</span>Log out</button></form>
+    </nav>
+    <div class="sidebar-note"><span class="status-dot"></span><div><strong>Analysis engine</strong><small>{% if forgery_checkpoint_configured %}Checkpoint configured{% else %}Awaiting model setup{% endif %}</small></div></div>
+    <a class="sidebar-back" href="{% url 'home' %}">← Back to website</a>
+</aside>

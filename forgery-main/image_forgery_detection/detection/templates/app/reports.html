@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Reports · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<div class="dashboard-page">
+    <div class="page-title-row"><div><p class="section-kicker">REPORT LIBRARY</p><h1>Your reports</h1><p>Download PDF records generated from your saved uploads.</p></div><a class="button button-outline" href="{% url 'history' %}">View history <span>→</span></a></div>
+    <div class="report-note"><span class="report-note-icon">i</span><p>Reports reflect the stored result for each image. Records created without a usable trained model are marked Inconclusive, with unsupported confidence, type, and localization outputs shown as unavailable.</p></div>
+    <section class="content-panel">
+        {% if analyses %}<div class="table-scroll"><table class="data-table"><thead><tr><th>REPORT ID</th><th>IMAGE NAME</th><th>ANALYSIS DATE</th><th>CLASSIFICATION</th><th></th></tr></thead><tbody>{% for analysis in analyses %}<tr><td><span class="report-id">DI-{{ analysis.pk|stringformat:"06d" }}</span></td><td><strong>{{ analysis.original_filename }}</strong></td><td>{{ analysis.created_at|date:"d M Y · H:i" }}</td><td><span class="result-pill result-{{ analysis.status }}">{{ analysis.get_status_display }}</span></td><td><a class="button button-download" href="{% url 'download_report' analysis.pk %}">Download PDF <span>↓</span></a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-state-icon">▤</div><h3>No reports yet</h3><p>A report is available after you save an image record.</p><a class="button button-primary" href="{% url 'analyze' %}">Analyze an image <span>↗</span></a></div>{% endif %}
+    </section>
+</div>
+{% endblock %}

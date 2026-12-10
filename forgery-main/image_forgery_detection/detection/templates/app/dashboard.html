@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Overview · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<div class="dashboard-page">
+    <div class="dashboard-welcome"><div><p class="section-kicker">YOUR FORENSIC WORKSPACE</p><h1>Welcome to <span>DOCTORED IMAGE</span></h1><p>Your private space to upload images and keep their review records in one place.</p></div><a class="button button-primary" href="{% url 'analyze' %}">Analyze an image <span>↗</span></a></div>
+    {% if not forgery_checkpoint_configured %}<div class="engine-banner"><span class="engine-banner-symbol">i</span><div><strong>AI detection model unavailable</strong><p>New uploads are stored securely and marked Inconclusive until a trained model checkpoint is configured.</p></div><a href="{% url 'about' %}">About model status →</a></div>{% endif %}
+    <section class="stats-grid" aria-label="Your image analysis statistics">
+        <article class="stat-card"><span class="stat-label">TOTAL IMAGES ANALYZED</span><span class="stat-value">{{ stats.total }}</span><span class="stat-foot"><span class="stat-icon stat-icon-blue">▧</span> Saved to your account</span></article>
+        <article class="stat-card"><span class="stat-label">ORIGINAL IMAGES</span><span class="stat-value">{{ stats.original }}</span><span class="stat-foot"><span class="stat-icon stat-icon-green">✓</span> Verified by model</span></article>
+        <article class="stat-card"><span class="stat-label">FORGED IMAGES</span><span class="stat-value">{{ stats.forged }}</span><span class="stat-foot"><span class="stat-icon stat-icon-peach">⌗</span> Flagged by model</span></article>
+        <article class="stat-card"><span class="stat-label">INCONCLUSIVE</span><span class="stat-value">{{ stats.inconclusive }}</span><span class="stat-foot"><span class="stat-icon stat-icon-cream">◷</span> Needs review</span></article>
+    </section>
+    <section class="content-panel recent-panel">
+        <div class="panel-heading"><div><p class="section-kicker">YOUR LATEST RECORDS</p><h2>Recent analyses</h2></div><a class="arrow-link" href="{% url 'history' %}">View history <span>→</span></a></div>
+        {% if recent_analyses %}
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>IMAGE</th><th>FILE NAME</th><th>ANALYSIS DATE</th><th>RESULT</th><th></th></tr></thead><tbody>
+            {% for analysis in recent_analyses %}<tr><td><img class="table-thumb" src="{% url 'analysis_image' analysis.pk %}" alt="Thumbnail of {{ analysis.original_filename }}"></td><td><strong>{{ analysis.original_filename }}</strong><small>{{ analysis.file_size|filesizeformat }}</small></td><td>{{ analysis.created_at|date:"d M Y · H:i" }}</td><td><span class="result-pill result-{{ analysis.status }}">{{ analysis.get_status_display }}</span></td><td><a class="table-action" href="{% url 'analysis_result' analysis.pk %}">View report <span>↗</span></a></td></tr>{% endfor %}
+            </tbody></table></div>
+        {% else %}
+            <div class="empty-state"><div class="empty-state-icon">▧</div><h3>No images have been uploaded yet</h3><p>Your image records and their real analysis status will appear here.</p><a class="button button-outline" href="{% url 'analyze' %}">Upload your first image <span>↗</span></a></div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

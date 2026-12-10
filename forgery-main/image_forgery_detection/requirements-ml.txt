@@ -1,0 +1,3 @@
+# PyTorch is installed separately using its official selector so the CUDA wheel
+# matches the training machine. See AI_TRAINING.md.
+numpy>=2.1,<3.0

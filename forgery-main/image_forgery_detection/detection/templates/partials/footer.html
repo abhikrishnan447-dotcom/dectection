@@ -1,0 +1,13 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand-block">
+            <a class="brand footer-brand" href="{% url 'home' %}"><img src="{% static 'images/neon-forensic-shield-logo.png' %}" alt="DOCTORED IMAGE forensic shield logo"><span><strong>DOCTORED IMAGE</strong><small>AI-POWERED IMAGE FORENSICS</small></span></a>
+            <p>A clear workspace for reviewing image integrity, manipulation signals, and forensic evidence.</p>
+        </div>
+        <div><h3>Explore</h3><a href="{% url 'about' %}">About the project</a><a href="{% url 'how_it_works' %}">How it works</a><a href="{% url 'home' %}#features">Features</a></div>
+        <div><h3>Workspace</h3><a href="{% url 'analyze' %}">Analyze an image</a><a href="{% url 'login' %}">Sign in</a><a href="{% url 'register' %}">Create account</a></div>
+        <div><h3>Project status</h3><p class="footer-status"><span class="status-dot"></span> Detection model not connected</p><p>Classification, forgery type, and localization will appear when a trained model is configured.</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© {% now "Y" %} DOCTORED IMAGE</span><span>AI-Powered Image Forgery Detection</span></div>
+</footer>

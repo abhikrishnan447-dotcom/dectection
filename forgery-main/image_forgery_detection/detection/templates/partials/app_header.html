@@ -1,0 +1,17 @@
+{% load static %}
+<header class="app-topbar">
+    <div class="app-topbar-inner">
+        <a class="brand app-brand" href="{% url 'dashboard' %}">
+            <img src="{% static 'images/neon-forensic-shield-logo.png' %}" alt="DOCTORED IMAGE forensic shield logo">
+            <span><strong>DOCTORED IMAGE</strong><small>FORENSIC WORKSPACE</small></span>
+        </a>
+        <button class="menu-toggle app-menu-toggle" type="button" aria-label="Open workspace navigation" aria-expanded="false" data-sidebar-toggle>
+            <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-actions">
+            <span class="engine-pill"><i></i>{% if forgery_checkpoint_configured %}Checkpoint configured{% else %}Model unavailable{% endif %}</span>
+            <a class="topbar-user" href="{% url 'profile' %}"><span class="avatar avatar-small">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span><span>{{ request.user.first_name|default:request.user.email }}</span></a>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button" type="submit">Log out</button></form>
+        </div>
+    </div>
+</header>

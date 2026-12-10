@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+{% block title %}Create account · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<section class="auth-page auth-page-register">
+    <div class="auth-visual auth-visual-register"><div class="auth-visual-glow"></div><div class="auth-visual-copy"><p class="section-kicker">BUILT FOR CAREFUL REVIEW</p><h1>Make room<br>for <span>the evidence.</span></h1><p>Create a private account to keep image uploads, history, and report downloads together.</p><div class="auth-feature-list"><span><i>✓</i> Private analysis history</span><span><i>✓</i> Account-scoped uploads</span><span><i>✓</i> Clear, honest result status</span></div></div></div>
+    <div class="auth-form-side"><div class="auth-form-wrap">
+        <a class="auth-brand" href="{% url 'home' %}"><img src="{% load static %}{% static 'images/neon-forensic-shield-logo.png' %}" alt="DOCTORED IMAGE forensic shield logo"><span><strong>DOCTORED IMAGE</strong><small>AI-POWERED IMAGE FORENSICS</small></span></a>
+        <div class="auth-heading"><p class="section-kicker">CREATE YOUR WORKSPACE</p><h2>Start with an account</h2><p>Your saved images and records will be visible only from your signed-in account.</p></div>
+        <form method="post" class="auth-form" novalidate>
+            {% csrf_token %}{% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="field-group"><label for="id_full_name">Full name</label>{{ form.full_name }}{% for error in form.full_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="field-group"><label for="id_email">Email address</label>{{ form.email }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="field-group"><label for="id_password1">Password</label><div class="password-wrap">{{ form.password1 }}<button class="password-toggle" type="button" aria-label="Show password" data-password-toggle>Show</button></div>{% for error in form.password1.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="field-group"><label for="id_password2">Confirm password</label><div class="password-wrap">{{ form.password2 }}<button class="password-toggle" type="button" aria-label="Show password" data-password-toggle>Show</button></div>{% for error in form.password2.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <p class="field-hint">Use at least 8 characters and avoid common or personal details.</p>
+            <button class="button button-primary button-full" type="submit">Create account <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="auth-divider"><span>OR</span></div>
+        {% if google_login_enabled %}
+        <form method="post" action="{% provider_login_url 'google' process='login' %}">{% csrf_token %}<button class="button button-google button-full" type="submit"><span class="google-g">G</span> Continue with Google</button></form>
+        {% else %}
+        <button class="button button-google button-full" type="button" disabled aria-describedby="google-register-note"><span class="google-g">G</span> Continue with Google</button>
+        <p class="integration-note" id="google-register-note">Google sign-in needs OAuth credentials in the local environment.</p>
+        {% endif %}
+        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+    </div></div>
+</section>
+{% endblock %}

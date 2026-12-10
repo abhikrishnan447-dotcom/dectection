@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}DOCTORED IMAGE · Verify your image. Reveal the truth.{% endblock %}
+{% block content %}
+<section class="hero-section" id="home">
+    <div class="hero-grain"></div><div class="hero-wash hero-wash-one"></div><div class="hero-wash hero-wash-two"></div>
+    <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> AI-POWERED IMAGE FORENSICS</div>
+            <h1>Verify your image.<br><span>Reveal the truth.</span></h1>
+            <p class="hero-description">An AI-powered image forgery detection platform designed to analyze image authenticity, identify manipulation patterns, and highlight suspicious regions.</p>
+            <div class="hero-actions">
+                <a class="button button-primary button-large" href="{% url 'analyze' %}">Analyze image <span aria-hidden="true">↗</span></a>
+                <a class="button button-text button-large" href="{% url 'about' %}">Learn more <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-proof"><span class="proof-mark">✳</span><span>Image evidence stays tied to your account</span><span class="proof-separator"></span><span>JPG · JPEG · PNG</span></div>
+        </div>
+        <div class="hero-visual" data-reveal>
+            <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+            <div class="visual-spark spark-one">✳</div><div class="visual-spark spark-two">+</div>
+            <div class="evidence-card">
+                <div class="evidence-card-head"><span>FORENSIC WORKSPACE</span><span class="evidence-index">01 / 03</span></div>
+                <div class="evidence-logo-frame"><img src="{% load static %}{% static 'images/neon-forensic-shield-logo.png' %}" alt="Neon blue forensic shield examining an image" class="evidence-logo"><span class="evidence-frame-corner corner-tl"></span><span class="evidence-frame-corner corner-br"></span></div>
+                <div class="evidence-card-foot"><div><small>ANALYSIS ENGINE</small><strong><i class="status-dot"></i> {% if forgery_checkpoint_configured %}Trained checkpoint configured{% else %}Awaiting model setup{% endif %}</strong></div><span class="evidence-shield">⌁</span></div>
+            </div>
+            <div class="floating-note note-classification"><span class="note-icon">◈</span><span><small>CLASSIFICATION</small><strong>Ready to review</strong></span></div>
+            <div class="floating-note note-localization"><span class="localization-rings">◎</span><span><small>LOCALIZATION</small><strong>Model dependent</strong></span></div>
+            <div class="hero-caption"><span>01</span><span class="caption-line"></span><span>IMAGE INTEGRITY REVIEW</span></div>
+        </div>
+    </div>
+    <div class="container hero-bottom"><span>Built for careful review</span><span class="hero-bottom-line"></span><span>Evidence first. Results clearly labeled.</span></div>
+</section>
+
+<section class="intro-strip section-pad">
+    <div class="container intro-grid">
+        <p class="section-kicker">A MORE USEFUL FIRST LOOK</p>
+        <p class="intro-statement">Image edits can be hard to spot. A dependable review starts with a clear process and an honest account of what the system can verify.</p>
+        <a class="arrow-link" href="{% url 'how_it_works' %}">See the workflow <span>↗</span></a>
+    </div>
+</section>
+
+<section class="feature-section section-pad" id="features">
+    <div class="container">
+        <div class="section-heading-row" data-reveal>
+            <div><p class="section-kicker">DESIGNED AROUND THE EVIDENCE</p><h2>Understand the image.<br><span>Then the result.</span></h2></div>
+            <p class="section-aside">The proposed workflow separates classification, manipulation type, and region localization so each capability is easy to understand.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card feature-card-peach" data-reveal><span class="feature-number">01</span><div class="feature-icon icon-peach">◉</div><h3>Authenticity classification</h3><p>Designed to report an Original, Forged, or Inconclusive result when a trained detection model is connected.</p><span class="feature-status">MODEL REQUIRED</span></article>
+            <article class="feature-card feature-card-blue" data-reveal><span class="feature-number">02</span><div class="feature-icon icon-blue">⌗</div><h3>Forgery type detection</h3><p>Copy-move and image splicing are distinct manipulation types, reported separately from the overall classification.</p><span class="feature-status">MODEL REQUIRED</span></article>
+            <article class="feature-card feature-card-cream" data-reveal><span class="feature-number">03</span><div class="feature-icon icon-cream">⌖</div><h3>Region localization</h3><p>Heatmaps or highlighted regions should appear only when the localization model returns them for an image.</p><span class="feature-status">MODEL REQUIRED</span></article>
+        </div>
+        <div class="engine-callout" data-reveal><span class="engine-callout-icon">i</span><p><strong>Transparent by design.</strong> This repository does not include trained AI weights yet. Until a model is connected, uploaded images are saved privately and their result is marked Inconclusive.</p><a href="{% url 'about' %}">Project details <span>→</span></a></div>
+    </div>
+</section>
+
+<section class="workflow-preview section-pad">
+    <div class="container workflow-preview-grid">
+        <div class="workflow-copy" data-reveal><p class="section-kicker">FROM UPLOAD TO REVIEW</p><h2>A careful workflow,<br><span>step by step.</span></h2><p>Image validation and preprocessing prepare an upload for analysis. A report is generated from the stored result, with unsupported capabilities identified clearly.</p><a class="button button-outline" href="{% url 'how_it_works' %}">Explore all 10 steps <span>→</span></a></div>
+        <div class="workflow-steps" data-reveal>
+            <div class="workflow-step"><span>01</span><div><strong>Upload securely</strong><small>JPG, JPEG, or PNG · up to 10 MB</small></div><i>↗</i></div>
+            <div class="workflow-step"><span>02</span><div><strong>Validate and prepare</strong><small>Format checks and image preprocessing</small></div><i>⌁</i></div>
+            <div class="workflow-step"><span>03</span><div><strong>Review model output</strong><small>Classification, type, and localization</small></div><i>◈</i></div>
+            <div class="workflow-step"><span>04</span><div><strong>Keep a clear record</strong><small>Private history and downloadable report</small></div><i>▤</i></div>
+            <div class="workflow-rail"><span></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="closing-cta section-pad"><div class="container closing-card" data-reveal><div class="closing-decoration"></div><div><p class="section-kicker">START WITH YOUR IMAGE</p><h2>Bring the evidence.<br><span>Keep the result clear.</span></h2><p>Create a private workspace to save an image and review its analysis record.</p></div><a class="button button-primary button-large" href="{% url 'register' %}">Create your account <span>↗</span></a></div></section>
+{% endblock %}

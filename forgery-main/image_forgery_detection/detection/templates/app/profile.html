@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Profile · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<div class="dashboard-page profile-page">
+    <div class="page-title-row"><div><p class="section-kicker">ACCOUNT SETTINGS</p><h1>Your profile</h1><p>Manage the name and email address attached to your account.</p></div></div>
+    <div class="profile-layout">
+        <section class="content-panel profile-card"><div class="profile-identity"><span class="avatar avatar-large">{{ initials }}</span><div><p class="section-kicker">DOCTORED IMAGE ACCOUNT</p><h2>{{ request.user.get_full_name|default:request.user.email }}</h2><p>{{ request.user.email }}</p></div></div><div class="profile-divider"></div><form method="post" class="profile-form">{% csrf_token %}{% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}<div class="field-group"><label for="id_full_name">Full name</label>{{ form.full_name }}{% for error in form.full_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div><div class="field-group"><label for="id_email">Email address</label>{{ form.email }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div><button class="button button-primary" type="submit">Save changes <span>↗</span></button></form></section>
+        <aside class="profile-aside"><div class="content-panel account-info"><p class="section-kicker">ACCOUNT INFORMATION</p><h3>Account details</h3><dl><div><dt>Member since</dt><dd>{{ account_date|date:"d M Y" }}</dd></div><div><dt>Authentication</dt><dd>Django account</dd></div><div><dt>Google sign-in</dt><dd>{% if google_login_enabled %}Configured{% else %}Not configured{% endif %}</dd></div><div><dt>Model access</dt><dd><span class="status-dot"></span> {% if forgery_checkpoint_configured %}Checkpoint configured{% else %}Unavailable{% endif %}</dd></div></dl></div><div class="account-management"><span class="account-manage-icon">⌑</span><div><strong>Account management</strong><p>To remove your account and its uploaded records, contact the project administrator.</p></div></div></aside>
+    </div>
+</div>
+{% endblock %}

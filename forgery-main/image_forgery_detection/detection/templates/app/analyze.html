@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Analyze image · DOCTORED IMAGE{% endblock %}
+{% block content %}
+<div class="dashboard-page analyze-page">
+    <div class="page-title-row"><div><p class="section-kicker">IMAGE INTAKE</p><h1>Analyze an image</h1><p>Upload an image to create a private analysis record.</p></div><span class="engine-pill"><i></i>{% if forgery_checkpoint_configured %}Checkpoint configured{% else %}Model unavailable{% endif %}</span></div>
+    <div class="analyze-layout">
+        <section class="content-panel upload-panel">
+            <div class="panel-heading"><div><p class="section-kicker">UPLOAD YOUR IMAGE</p><h2>Choose image evidence</h2></div><span class="step-chip">STEP 01 <span>/ 03</span></span></div>
+            <div class="upload-alert"><span>i</span><p>The file will be validated and saved to your account. A trained model is not connected, so no authenticity prediction will be generated.</p></div>
+            <form method="post" enctype="multipart/form-data" class="upload-form" data-upload-form>
+                {% csrf_token %}
+                <label class="drop-zone" for="id_image" data-drop-zone data-max-bytes="{{ max_upload_bytes }}">
+                    <span class="upload-glyph">↑</span><strong>Drag and drop your image here</strong><span>or <b>browse files</b> from your device</span>
+                    <input type="file" name="image" id="id_image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required data-image-input>
+                    <span class="upload-preview" data-image-preview hidden><img alt="Selected image preview" data-preview-image><span><strong data-file-name></strong><small data-file-size></small></span><button type="button" class="remove-file" data-remove-image aria-label="Remove selected image">×</button></span>
+                </label>
+                <div class="form-alert upload-error" role="alert" data-client-upload-error hidden></div>
+                {% if form.image.errors %}<div class="form-alert upload-error" role="alert">{% for error in form.image.errors %}{{ error }}{% endfor %}</div>{% endif %}
+                <div class="upload-specs"><span><i class="spec-check">✓</i> JPG, JPEG, PNG</span><span><i class="spec-check">✓</i> Max {{ max_upload_mb }} MB</span><span><i class="spec-check">✓</i> Private to your account</span></div>
+                <button class="button button-primary button-full button-analyze" type="submit" data-analyze-button disabled>Save image and view status <span>↗</span></button>
+            </form>
+            <div class="upload-privacy"><span class="privacy-icon">⌑</span><p><strong>Your uploads stay private.</strong><br>Image records are filtered to your signed-in account and the file is served through an authenticated route.</p></div>
+        </section>
+        <aside class="analyze-side-card"><div class="side-card-art"><span class="side-orbit orbit-outer"></span><span class="side-orbit orbit-inner"></span><span class="side-cross">+</span><span class="side-lens">⌖</span></div><p class="section-kicker">WHAT HAPPENS NEXT</p><h2>One upload.<br>Three clear capabilities.</h2><ul><li><span>01</span><div><strong>Classification</strong><small>Original, forged, or inconclusive</small></div></li><li><span>02</span><div><strong>Forgery type</strong><small>Copy-move or splicing, if supported</small></div></li><li><span>03</span><div><strong>Localization</strong><small>Highlighted regions, if available</small></div></li></ul><div class="model-needed"><span class="status-dot"></span><span>Each AI capability needs a configured model.</span></div></aside>
+    </div>
+</div>
+{% endblock %}
